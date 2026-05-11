@@ -35,25 +35,31 @@ class GrayscaleHistogram
 {
 public:
     explicit GrayscaleHistogram(QImage const& img);
-    
+
     GrayscaleHistogram(QImage const& img, BinaryImage const& mask);
-    
-    int& operator[](int idx) { return m_pixels[idx]; }
-    
-    int operator[](int idx) const { return m_pixels[idx]; }
+
+    int& operator[](int idx)
+    {
+        return m_pixels[idx];
+    }
+
+    int operator[](int idx) const
+    {
+        return m_pixels[idx];
+    }
 private:
     void fromMonoImage(QImage const& img);
-    
+
     void fromMonoMSBImage(QImage const& img, BinaryImage const& mask);
-    
+
     void fromGrayscaleImage(QImage const& img);
-    
+
     void fromGrayscaleImage(QImage const& img, BinaryImage const& mask);
-    
+
     void fromAnyImage(QImage const& img);
-    
+
     void fromAnyImage(QImage const& img, BinaryImage const& mask);
-    
+
     int m_pixels[256];
 };
 
@@ -83,7 +89,7 @@ QImage toGrayscale(QImage const& src);
  * \return A grayscale image, or a null image, if \p src was null.
  */
 GrayImage stretchGrayRange(GrayImage const& src, double black_clip_fraction = 0.0,
-    double white_clip_fraction = 0.0);
+                           double white_clip_fraction = 0.0);
 
 /**
  * \brief Create a grayscale image consisting of a 1 pixel frame and an inner area.
