@@ -114,14 +114,17 @@ private:
 
     void updateMarginsDisplay();
 
-    void updateLinkDisplay(QToolButton* button, bool linked);
+    void updateLinkDisplayH(QToolButton* button, bool linked);
+    void updateLinkDisplayV(QToolButton* button, bool linked);
 
     void enableDisableAlignmentButtons();
 
     IntrusivePtr<Settings> m_ptrSettings;
     PageSelectionAccessor m_pageSelectionAccessor;
-    QIcon m_chainIcon;
-    QIcon m_brokenChainIcon;
+    QIcon m_hchainIcon;
+    QIcon m_brokenHChainIcon;
+    QIcon m_vchainIcon;
+    QIcon m_brokenVChainIcon;
     AlignmentByButton m_alignmentByButton;
     double m_mmToUnit;
     double m_unitToMM;

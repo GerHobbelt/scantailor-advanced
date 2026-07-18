@@ -42,13 +42,13 @@ namespace page_layout
 OptionsWidget::OptionsWidget(
     IntrusivePtr<Settings> const& settings,
     PageSelectionAccessor const& page_selection_accessor)
-    :	m_ptrSettings(settings),
-      m_pageSelectionAccessor(page_selection_accessor),
-      m_mmToUnit(1.0),
-      m_unitToMM(1.0),
-      m_ignoreMarginChanges(0),
-      m_leftRightLinked(true),
-      m_topBottomLinked(true)
+    : m_ptrSettings(settings)
+    , m_pageSelectionAccessor(page_selection_accessor)
+    , m_mmToUnit(1.0)
+    , m_unitToMM(1.0)
+    , m_ignoreMarginChanges(0)
+    , m_leftRightLinked(true)
+    , m_topBottomLinked(true)
 {
     {
         QSettings app_settings;
@@ -56,16 +56,22 @@ OptionsWidget::OptionsWidget(
         m_topBottomLinked = app_settings.value("margins/topBottomLinked", true).toBool();
     }
 
-    m_chainIcon.addPixmap(
+    m_hchainIcon.addPixmap(
+        QPixmap(QString::fromLatin1(":/icons/stock-hchain-24.png"))
+    );
+    m_brokenHChainIcon.addPixmap(
+        QPixmap(QString::fromLatin1(":/icons/stock-hchain-broken-24.png"))
+    );
+    m_vchainIcon.addPixmap(
         QPixmap(QString::fromLatin1(":/icons/stock-vchain-24.png"))
     );
-    m_brokenChainIcon.addPixmap(
+    m_brokenVChainIcon.addPixmap(
         QPixmap(QString::fromLatin1(":/icons/stock-vchain-broken-24.png"))
     );
 
     setupUi(this);
-    updateLinkDisplay(topBottomLink, m_topBottomLinked);
-    updateLinkDisplay(leftRightLink, m_leftRightLinked);
+    updateLinkDisplayV(topBottomLink, m_topBottomLinked);
+    updateLinkDisplayH(leftRightLink, m_leftRightLinked);
     enableDisableAlignmentButtons();
 
     Utils::mapSetValue(
@@ -187,8 +193,8 @@ OptionsWidget::preUpdateUI(
 
     m_leftRightLinked = m_leftRightLinked && (margins_mm.left() == margins_mm.right());
     m_topBottomLinked = m_topBottomLinked && (margins_mm.top() == margins_mm.bottom());
-    updateLinkDisplay(topBottomLink, m_topBottomLinked);
-    updateLinkDisplay(leftRightLink, m_leftRightLinked);
+    updateLinkDisplayV(topBottomLink, m_topBottomLinked);
+    updateLinkDisplayH(leftRightLink, m_leftRightLinked);
 
     marginsGroup->setEnabled(false);
     alignmentGroup->setEnabled(false);
@@ -288,7 +294,7 @@ OptionsWidget::topBottomLinkClicked()
 {
     m_topBottomLinked = !m_topBottomLinked;
     QSettings().setValue("margins/topBottomLinked", m_topBottomLinked);
-    updateLinkDisplay(topBottomLink, m_topBottomLinked);
+    updateLinkDisplayV(topBottomLink, m_topBottomLinked);
     topBottomLinkToggled(m_topBottomLinked);
 }
 
@@ -297,7 +303,7 @@ OptionsWidget::leftRightLinkClicked()
 {
     m_leftRightLinked = !m_leftRightLinked;
     QSettings().setValue("margins/leftRightLinked", m_leftRightLinked);
-    updateLinkDisplay(leftRightLink, m_leftRightLinked);
+    updateLinkDisplayH(leftRightLink, m_leftRightLinked);
     leftRightLinkToggled(m_leftRightLinked);
 }
 
@@ -397,9 +403,14 @@ OptionsWidget::updateMarginsDisplay()
 }
 
 void
-OptionsWidget::updateLinkDisplay(QToolButton* button, bool const linked)
+OptionsWidget::updateLinkDisplayH(QToolButton* button, bool const linked)
 {
-    button->setIcon(linked ? m_chainIcon : m_brokenChainIcon);
+    button->setIcon(linked ? m_hchainIcon : m_brokenHChainIcon);
+}
+void
+OptionsWidget::updateLinkDisplayV(QToolButton* button, bool const linked)
+{
+    button->setIcon(linked ? m_vchainIcon : m_brokenVChainIcon);
 }
 
 void

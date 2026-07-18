@@ -1286,8 +1286,8 @@ To determine it, run batch processing at &quot;Select Content&quot; or &quot;Pag
     </message>
     <message>
         <location filename="../filters/output/ui/OutputOptionsWidget.ui" line="262"/>
-        <source>radius, coef.:</source>
-        <translation>радиус, коеф.:</translation>
+        <source>R,c:</source>
+        <translation>Р,к:</translation>
     </message>
     <message>
         <location filename="../filters/output/ui/OutputOptionsWidget.ui" line="269"/>
